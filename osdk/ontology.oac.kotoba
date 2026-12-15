@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-live
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.liveroomregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-live")
+  (:iri-base "https://itonami.cloud/ns/live-room-registry#")
+
+  (class :live-room-registry/Room
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/roomName :live-room-registry/streamerDid :live-room-registry/pdsRecordUri :live-room-registry/isActive])
+    (:invariant "Every Room must be backed by exactly one PdsRecord with a valid CID.")
+    (:meaning "governance"))
+
+  (class :live-room-registry/BroadcastSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/scheduledStart :live-room-registry/scheduledEnd :live-room-registry/title :live-room-registry/isRecurring])
+    (:invariant "BroadcastSchedule.scheduledEnd must always be after scheduledStart.")
+    (:meaning "constraint"))
+
+  (class :live-room-registry/StreamSession
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/startedAt :live-room-registry/endedAt :live-room-registry/durationSeconds :live-room-registry/peakViewers])
+    (:invariant "A StreamSession cannot have endedAt set before startedAt.")
+    (:meaning "lifecycle"))
+
+  (class :live-room-registry/PdsRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/recordCid :live-room-registry/recordType :live-room-registry/repoDid :live-room-registry/lastSyncedAt])
+    (:invariant "A WorkerBundle cannot be marked isDeployed unless all contained RouteHandlers have isTested true.")
+    (:meaning "gate"))
+
+  (class :live-room-registry/RouteHandler
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/routePath :live-room-registry/handlerNs :live-room-registry/isTested :live-room-registry/compiledAt])
+    (:invariant "A PdsRecord must have been synced within the last 24 hours to be considered current.")
+    (:meaning "freshness"))
+
+  (class :live-room-registry/WorkerBundle
+    (:extends [:kotoba/Resource])
+    (:implements [:live-room-registry/DomainGovernedArtifact])
+    (:primary-key :live-room-registry/entityId)
+    (:required [:live-room-registry/entityId :live-room-registry/bundlePath :live-room-registry/targetFramework :live-room-registry/buildTimestamp :live-room-registry/isDeployed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The compiled ClojureScript worker bundle deployed to Cloudflare Workers."))
+
+  (relation :live-room-registry/roomHasSchedule
+    (:from :live-room-registry/Room)
+    (:to :live-room-registry/BroadcastSchedule)
+    (:foreign-key :live-room-registry/entityId))
+
+  (relation :live-room-registry/roomHostsSession
+    (:from :live-room-registry/Room)
+    (:to :live-room-registry/StreamSession)
+    (:foreign-key :live-room-registry/entityId))
+
+  (relation :live-room-registry/roomBackedByRecord
+    (:from :live-room-registry/Room)
+    (:to :live-room-registry/PdsRecord)
+    (:foreign-key :live-room-registry/entityId))
+
+  (relation :live-room-registry/routeServesRoom
+    (:from :live-room-registry/RouteHandler)
+    (:to :live-room-registry/Room)
+    (:foreign-key :live-room-registry/entityId))
+
+  (relation :live-room-registry/workerBundleContainsRoute
+    (:from :live-room-registry/WorkerBundle)
+    (:to :live-room-registry/RouteHandler)
+    (:foreign-key :live-room-registry/entityId))
+
+  (action :live-room-registry/register-room
+    (:target :live-room-registry/Room)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new room in the catalog with its streamer DID and PDS record URI."))
+
+  (action :live-room-registry/schedule-broadcast
+    (:target :live-room-registry/BroadcastSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new broadcast schedule entry for a room."))
+
+  (action :live-room-registry/close-stream-session
+    (:target :live-room-registry/StreamSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a stream session as ended and record its final duration and peak viewers."))
+
+  (action :live-room-registry/sync-pds-record
+    (:target :live-room-registry/PdsRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a sync of a PDS record from the AT Protocol Personal Data Server."))
+
+  (action :live-room-registry/deploy-worker-bundle
+    (:target :live-room-registry/WorkerBundle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compiled worker bundle as deployed to Cloudflare Workers."))
+
+)
