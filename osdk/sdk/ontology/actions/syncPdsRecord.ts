@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncPdsRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cid: {
+      displayName: 'Cid';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    collectionName: {
+      displayName: 'CollectionName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +59,35 @@ export namespace syncPdsRecord {
       nullable: false;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    isStale: {
+      displayName: 'IsStale';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordKey: {
+      displayName: 'RecordKey';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    recordCid: {
-      displayName: 'RecordCid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    recordType: {
-      displayName: 'RecordType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    repoDid: {
-      displayName: 'RepoDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,15 @@ export namespace syncPdsRecord {
   };
 
   /**
-   * Trigger a sync of a PDS record from the AT Protocol Personal Data Server.
+   * Pulls the latest version of a PDS record from the upstream Personal Data Server and updates the local copy.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cid?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly collectionName: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +123,15 @@ export namespace syncPdsRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isStale?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly recordCid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordType: ActionParam.PrimitiveType<'string'>;
+    readonly recordKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly repoDid: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace syncPdsRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a sync of a PDS record from the AT Protocol Personal Data Server.
+     * Pulls the latest version of a PDS record from the upstream Personal Data Server and updates the local copy.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncPdsRecord.Params,
@@ -124,28 +156,32 @@ export namespace syncPdsRecord {
 }
 
 /**
- * Trigger a sync of a PDS record from the AT Protocol Personal Data Server.
+ * Pulls the latest version of a PDS record from the upstream Personal Data Server and updates the local copy.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [cid]
+ * @param {ActionParam.PrimitiveType<"string">} collectionName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} recordCid
- * @param {ActionParam.PrimitiveType<"string">} recordType
- * @param {ActionParam.PrimitiveType<"string">} repoDid
+ * @param {ActionParam.PrimitiveType<"boolean">} [isStale]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recordKey
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} syncedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncPdsRecord extends ActionDefinition<syncPdsRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncPdsRecord';
-    description: 'Trigger a sync of a PDS record from the AT Protocol Personal Data Server.';
+    description: 'Pulls the latest version of a PDS record from the upstream Personal Data Server and updates the local copy.';
     displayName: 'Sync PDS Record';
     modifiedEntities: {
       PdsRecord: {

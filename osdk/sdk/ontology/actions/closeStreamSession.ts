@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeStreamSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    durationSeconds: {
-      displayName: 'DurationSeconds';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +53,29 @@ export namespace closeStreamSession {
       nullable: false;
       type: 'string';
     };
-    peakViewers: {
-      displayName: 'PeakViewers';
+    isLive: {
+      displayName: 'IsLive';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionToken: {
+      displayName: 'SessionToken';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     startedAt: {
       displayName: 'StartedAt';
@@ -77,15 +95,21 @@ export namespace closeStreamSession {
       nullable: false;
       type: 'string';
     };
+    viewerCount: {
+      displayName: 'ViewerCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
   };
 
   /**
-   * Mark a stream session as ended and record its final duration and peak viewers.
+   * Marks an active stream session as ended and records the final viewer count.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly durationSeconds: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,19 +121,27 @@ export namespace closeStreamSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly peakViewers?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isLive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionToken: ActionParam.PrimitiveType<'string'>;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly viewerCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a stream session as ended and record its final duration and peak viewers.
+     * Marks an active stream session as ended and records the final viewer count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeStreamSession.Params,
@@ -124,28 +156,32 @@ export namespace closeStreamSession {
 }
 
 /**
- * Mark a stream session as ended and record its final duration and peak viewers.
+ * Marks an active stream session as ended and records the final viewer count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} endedAt
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [peakViewers]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isLive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionToken
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [viewerCount]
  */
 export interface closeStreamSession extends ActionDefinition<closeStreamSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeStreamSession';
-    description: 'Mark a stream session as ended and record its final duration and peak viewers.';
+    description: 'Marks an active stream session as ended and records the final viewer count.';
     displayName: 'Close Stream Session';
     modifiedEntities: {
       StreamSession: {

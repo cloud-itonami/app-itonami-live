@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Room } from './Room.js';
+import type { StreamSession } from './StreamSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace BroadcastSchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecurring'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'scheduledEnd'
     | 'scheduledStart'
+    | 'status'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly room: $SingleLinkAccessor<Room>;
+    readonly parentRoom: $SingleLinkAccessor<Room>;
+    readonly streamSessions: StreamSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +79,21 @@ export namespace BroadcastSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'IsConfirmed'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +106,12 @@ export namespace BroadcastSchedule {
      *   display name: 'ScheduledStart'
      */
     readonly scheduledStart: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
     strictProps: BroadcastSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BroadcastSchedule';
-    description: 'A scheduled broadcast event tied to a specific room.';
+    description: 'A scheduled broadcast event linking a room to a specific time window.';
     displayName: 'Broadcast Schedule';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      room: $ObjectMetadata.Link<Room, false>;
+      parentRoom: $ObjectMetadata.Link<Room, false>;
+      streamSessions: $ObjectMetadata.Link<StreamSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +221,21 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'IsConfirmed'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +248,12 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
        *   display name: 'ScheduledStart'
        */
       scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BroadcastSchedule } from './BroadcastSchedule.js';
-import type { StreamSession } from './StreamSession.js';
-import type { PdsRecord } from './PdsRecord.js';
 import type { RouteHandler } from './RouteHandler.js';
+import type { PdsRecord } from './PdsRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,32 +21,48 @@ import type {
 
 export namespace Room {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'pdsRecordUri'
-    | 'roomName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roomUri'
     | 'streamerDid'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly backingRecords: PdsRecord.ObjectSet;
-    readonly route: $SingleLinkAccessor<RouteHandler>;
-    readonly schedules: BroadcastSchedule.ObjectSet;
-    readonly sessions: StreamSession.ObjectSet;
+    readonly broadcastSchedules: BroadcastSchedule.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly routeHandlers: RouteHandler.ObjectSet;
+    readonly sourceRecord: $SingleLinkAccessor<PdsRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +96,21 @@ export namespace Room {
     /**
      *   property status: active
      *
-     *   display name: 'PdsRecordUri'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pdsRecordUri: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roomName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoomUri'
+     */
+    readonly roomUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +159,7 @@ export interface Room extends $ObjectTypeDefinition {
     strictProps: Room.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Room';
-    description: "A streamer's channel registered in the live-room catalog.";
+    description: "A streamer's channel in the live-show catalog, identified by a DID-based URI.";
     displayName: 'Room';
     icon: {
       type: 'blueprint';
@@ -145,16 +168,17 @@ export interface Room extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      backingRecords: $ObjectMetadata.Link<PdsRecord, true>;
-      route: $ObjectMetadata.Link<RouteHandler, false>;
-      schedules: $ObjectMetadata.Link<BroadcastSchedule, true>;
-      sessions: $ObjectMetadata.Link<StreamSession, true>;
+      broadcastSchedules: $ObjectMetadata.Link<BroadcastSchedule, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      routeHandlers: $ObjectMetadata.Link<RouteHandler, true>;
+      sourceRecord: $ObjectMetadata.Link<PdsRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +187,21 @@ export interface Room extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +235,21 @@ export interface Room extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PdsRecordUri'
+       *   display name: 'OntologyVerificationState'
        */
-      pdsRecordUri: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomName'
+       *   display name: 'RepositoryAnchorId'
        */
-      roomName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoomUri'
+       */
+      roomUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

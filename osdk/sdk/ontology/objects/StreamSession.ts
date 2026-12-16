@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Room } from './Room.js';
+import type { BroadcastSchedule } from './BroadcastSchedule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,39 @@ import type {
 
 export namespace StreamSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
     | 'endedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'peakViewers'
+    | 'isLive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionToken'
     | 'startedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'viewerCount';
 
   export interface Links {
-    readonly room: $SingleLinkAccessor<Room>;
+    readonly parentSchedule: $SingleLinkAccessor<BroadcastSchedule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationSeconds'
+     *   display name: 'CreatedAt'
      */
-    readonly durationSeconds: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +83,27 @@ export namespace StreamSession {
     /**
      *   property status: active
      *
-     *   display name: 'PeakViewers'
+     *   display name: 'IsLive'
      */
-    readonly peakViewers: $PropType['integer'] | undefined;
+    readonly isLive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionToken'
+     */
+    readonly sessionToken: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +122,12 @@ export namespace StreamSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViewerCount'
+     */
+    readonly viewerCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface StreamSession extends $ObjectTypeDefinition {
     strictProps: StreamSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StreamSession';
-    description: 'A live broadcast session that occurred within a room.';
+    description: 'An active or historical live-stream session tied to a room and its broadcast schedule.';
     displayName: 'Stream Session';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface StreamSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      room: $ObjectMetadata.Link<Room, false>;
+      parentSchedule: $ObjectMetadata.Link<BroadcastSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +182,15 @@ export interface StreamSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurationSeconds'
+       *   display name: 'CreatedAt'
        */
-      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +224,27 @@ export interface StreamSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PeakViewers'
+       *   display name: 'IsLive'
        */
-      peakViewers: $PropertyDef<'integer', 'nullable', 'single'>;
+      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionToken'
+       */
+      sessionToken: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +263,12 @@ export interface StreamSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViewerCount'
+       */
+      viewerCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.StreamSession';
     status: 'ACTIVE';

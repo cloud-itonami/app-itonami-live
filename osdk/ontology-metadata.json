@@ -2,7 +2,7 @@
   "actionTypes": {
     "close-stream-session": {
       "apiName": "close-stream-session",
-      "description": "Mark a stream session as ended and record its final duration and peak viewers.",
+      "description": "Marks an active stream session as ended and records the final viewer count.",
       "displayName": "Close Stream Session",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "durationSeconds": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -118,13 +118,40 @@
             }
           }
         },
-        "peakViewers": {
+        "isLive": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "PeakViewers",
+          "displayName": "IsLive",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionToken": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionToken",
+          "required": true,
           "typeClasses": []
         },
         "startedAt": {
@@ -153,6 +180,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "viewerCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViewerCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.close-stream-session",
@@ -160,7 +196,7 @@
     },
     "deploy-worker-bundle": {
       "apiName": "deploy-worker-bundle",
-      "description": "Mark a compiled worker bundle as deployed to Cloudflare Workers.",
+      "description": "Deploys a new compiled ClojureScript worker bundle, deactivating the previous current bundle.",
       "displayName": "Deploy Worker Bundle",
       "operations": [
         {
@@ -169,22 +205,40 @@
         }
       ],
       "parameters": {
-        "buildTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "BuildTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "bundlePath": {
+        "buildVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BundlePath",
+          "displayName": "BuildVersion",
+          "required": false,
+          "typeClasses": []
+        },
+        "bundleHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BundleHash",
           "required": true,
+          "typeClasses": []
+        },
+        "bundleSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BundleSizeBytes",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -193,6 +247,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
           "required": true,
           "typeClasses": []
         },
@@ -276,22 +339,31 @@
             }
           }
         },
-        "isDeployed": {
+        "isCurrent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDeployed",
-          "required": false,
+          "displayName": "IsCurrent",
+          "required": true,
           "typeClasses": []
         },
-        "targetFramework": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetFramework",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +390,7 @@
     },
     "register-room": {
       "apiName": "register-room",
-      "description": "Register a new room in the catalog with its streamer DID and PDS record URI.",
+      "description": "Registers a new streamer room in the catalog, creating the room entity and linking it to its PDS record.",
       "displayName": "Register Room",
       "operations": [
         {
@@ -327,12 +399,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -425,21 +515,30 @@
           "required": false,
           "typeClasses": []
         },
-        "pdsRecordUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PdsRecordUri",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "roomName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoomName",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roomUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoomUri",
           "required": true,
           "typeClasses": []
         },
@@ -476,7 +575,7 @@
     },
     "schedule-broadcast": {
       "apiName": "schedule-broadcast",
-      "description": "Create a new broadcast schedule entry for a room.",
+      "description": "Creates a new broadcast schedule entry for a room with a specified time window.",
       "displayName": "Schedule Broadcast",
       "operations": [
         {
@@ -485,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,12 +682,30 @@
             }
           }
         },
-        "isRecurring": {
+        "isConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRecurring",
+          "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -601,13 +727,22 @@
           "required": true,
           "typeClasses": []
         },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
         "title": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "Title",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +769,7 @@
     },
     "sync-pds-record": {
       "apiName": "sync-pds-record",
-      "description": "Trigger a sync of a PDS record from the AT Protocol Personal Data Server.",
+      "description": "Pulls the latest version of a PDS record from the upstream Personal Data Server and updates the local copy.",
       "displayName": "Sync PDS Record",
       "operations": [
         {
@@ -643,6 +778,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": false,
+          "typeClasses": []
+        },
+        "collectionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CollectionName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,39 +894,48 @@
             }
           }
         },
-        "lastSyncedAt": {
+        "isStale": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsStale",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordKey",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordCid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RecordCid",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RecordType",
-          "required": true,
-          "typeClasses": []
-        },
-        "repoDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepoDid",
+          "displayName": "SyncedAt",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-live under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BroadcastSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,12 +1075,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "room",
+          "apiName": "parentRoom",
           "cardinality": "ONE",
-          "displayName": "room",
+          "displayName": "parentRoom",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Room.room-has-schedule.BroadcastSchedule",
+          "linkTypeRid": "ri.Room.room-has-broadcast-schedule.BroadcastSchedule",
           "objectTypeApiName": "Room",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "streamSessions",
+          "cardinality": "MANY",
+          "displayName": "streamSessions",
+          "linkTypeRid": "ri.BroadcastSchedule.broadcast-schedule-has-stream-session.StreamSession",
+          "objectTypeApiName": "StreamSession",
           "status": "ACTIVE"
         }
       ],
@@ -925,7 +1096,7 @@
         "aliases": [],
         "apiName": "BroadcastSchedule",
         "datasources": [],
-        "description": "A scheduled broadcast event tied to a specific room.",
+        "description": "A scheduled broadcast event linking a room to a specific time window.",
         "displayName": "Broadcast Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -935,6 +1106,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BroadcastSchedule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -995,12 +1178,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRecurring": {
+          "isConfirmed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRecurring",
-            "rid": "ri.BroadcastSchedule.isRecurring",
+            "displayName": "IsConfirmed",
+            "rid": "ri.BroadcastSchedule.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BroadcastSchedule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BroadcastSchedule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1025,6 +1232,18 @@
             },
             "displayName": "ScheduledStart",
             "rid": "ri.BroadcastSchedule.scheduledStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.BroadcastSchedule.status",
             "status": {
               "type": "active"
             },
@@ -1077,7 +1296,7 @@
     "PdsRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,11 +1305,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "room",
-          "cardinality": "ONE",
-          "displayName": "room",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Room.room-backed-by-record.PdsRecord",
+          "apiName": "syncedRooms",
+          "cardinality": "MANY",
+          "displayName": "syncedRooms",
+          "linkTypeRid": "ri.PdsRecord.pds-record-synced-to-room.Room",
           "objectTypeApiName": "Room",
           "status": "ACTIVE"
         }
@@ -1099,7 +1317,7 @@
         "aliases": [],
         "apiName": "PdsRecord",
         "datasources": [],
-        "description": "An AT Protocol Personal Data Server record backing a room or schedule.",
+        "description": "An AT Protocol Personal Data Server record synced from the upstream PDS.",
         "displayName": "PDS Record",
         "icon": {
           "color": "#2D72D2",
@@ -1109,6 +1327,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PdsRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Cid",
+            "rid": "ri.PdsRecord.cid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "collectionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CollectionName",
+            "rid": "ri.PdsRecord.collectionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1169,48 +1423,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "isStale": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsStale",
+            "rid": "ri.PdsRecord.isStale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PdsRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecordKey",
+            "rid": "ri.PdsRecord.recordKey",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PdsRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.PdsRecord.lastSyncedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordCid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RecordCid",
-            "rid": "ri.PdsRecord.recordCid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RecordType",
-            "rid": "ri.PdsRecord.recordType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repoDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RepoDid",
-            "rid": "ri.PdsRecord.repoDid",
+            "displayName": "SyncedAt",
+            "rid": "ri.PdsRecord.syncedAt",
             "status": {
               "type": "active"
             },
@@ -1251,7 +1517,7 @@
     "Room": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1260,36 +1526,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "schedules",
+          "apiName": "broadcastSchedules",
           "cardinality": "MANY",
-          "displayName": "schedules",
-          "linkTypeRid": "ri.Room.room-has-schedule.BroadcastSchedule",
+          "displayName": "broadcastSchedules",
+          "linkTypeRid": "ri.Room.room-has-broadcast-schedule.BroadcastSchedule",
           "objectTypeApiName": "BroadcastSchedule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sessions",
+          "apiName": "routeHandlers",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.Room.room-hosts-session.StreamSession",
-          "objectTypeApiName": "StreamSession",
+          "displayName": "routeHandlers",
+          "linkTypeRid": "ri.Room.room-has-route-handler.RouteHandler",
+          "objectTypeApiName": "RouteHandler",
           "status": "ACTIVE"
         },
         {
-          "apiName": "backingRecords",
-          "cardinality": "MANY",
-          "displayName": "backingRecords",
-          "linkTypeRid": "ri.Room.room-backed-by-record.PdsRecord",
+          "apiName": "sourceRecord",
+          "cardinality": "ONE",
+          "displayName": "sourceRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PdsRecord.pds-record-synced-to-room.Room",
           "objectTypeApiName": "PdsRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "route",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "route",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RouteHandler.route-serves-room.Room",
-          "objectTypeApiName": "RouteHandler",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-live-to-repository-anchor.Room",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-live-to-canonical-parent.Room",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1297,7 +1573,7 @@
         "aliases": [],
         "apiName": "Room",
         "datasources": [],
-        "description": "A streamer's channel registered in the live-room catalog.",
+        "description": "A streamer's channel in the live-show catalog, identified by a DID-based URI.",
         "displayName": "Room",
         "icon": {
           "color": "#2D72D2",
@@ -1307,12 +1583,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Room.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.Room.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.Room.displayName",
             "status": {
               "type": "active"
             },
@@ -1379,24 +1679,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pdsRecordUri": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PdsRecordUri",
-            "rid": "ri.Room.pdsRecordUri",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Room.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roomName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoomName",
-            "rid": "ri.Room.roomName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Room.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roomUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoomUri",
+            "rid": "ri.Room.roomUri",
             "status": {
               "type": "active"
             },
@@ -1449,7 +1761,7 @@
     "RouteHandler": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1458,19 +1770,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedRooms",
-          "cardinality": "MANY",
-          "displayName": "servedRooms",
-          "linkTypeRid": "ri.RouteHandler.route-serves-room.Room",
+          "apiName": "parentRoom",
+          "cardinality": "ONE",
+          "displayName": "parentRoom",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Room.room-has-route-handler.RouteHandler",
           "objectTypeApiName": "Room",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bundle",
+          "apiName": "servingBundle",
           "cardinality": "ONE",
-          "displayName": "bundle",
+          "displayName": "servingBundle",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WorkerBundle.worker-bundle-contains-route.RouteHandler",
+          "linkTypeRid": "ri.WorkerBundle.worker-bundle-serves-route-handler.RouteHandler",
           "objectTypeApiName": "WorkerBundle",
           "status": "ACTIVE"
         }
@@ -1479,7 +1792,7 @@
         "aliases": [],
         "apiName": "RouteHandler",
         "datasources": [],
-        "description": "A ClojureScript route handler that answers requests for the appview.",
+        "description": "A pure ClojureScript function that answers an HTTP request within the appview.",
         "displayName": "Route Handler",
         "icon": {
           "color": "#2D72D2",
@@ -1489,12 +1802,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "compiledAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.RouteHandler.compiledAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RouteHandler.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1561,24 +1874,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handlerNs": {
+          "handlerFn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HandlerNs",
-            "rid": "ri.RouteHandler.handlerNs",
+            "displayName": "HandlerFn",
+            "rid": "ri.RouteHandler.handlerFn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTested": {
+          "httpMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HttpMethod",
+            "rid": "ri.RouteHandler.httpMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTested",
-            "rid": "ri.RouteHandler.isTested",
+            "displayName": "IsActive",
+            "rid": "ri.RouteHandler.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastInvokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastInvokedAt",
+            "rid": "ri.RouteHandler.lastInvokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RouteHandler.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RouteHandler.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1631,7 +1992,7 @@
     "StreamSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1640,12 +2001,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "room",
+          "apiName": "parentSchedule",
           "cardinality": "ONE",
-          "displayName": "room",
+          "displayName": "parentSchedule",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Room.room-hosts-session.StreamSession",
-          "objectTypeApiName": "Room",
+          "linkTypeRid": "ri.BroadcastSchedule.broadcast-schedule-has-stream-session.StreamSession",
+          "objectTypeApiName": "BroadcastSchedule",
           "status": "ACTIVE"
         }
       ],
@@ -1653,7 +2014,7 @@
         "aliases": [],
         "apiName": "StreamSession",
         "datasources": [],
-        "description": "A live broadcast session that occurred within a room.",
+        "description": "An active or historical live-stream session tied to a room and its broadcast schedule.",
         "displayName": "Stream Session",
         "icon": {
           "color": "#2D72D2",
@@ -1663,24 +2024,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.StreamSession.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StreamSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationSeconds": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DurationSeconds",
-            "rid": "ri.StreamSession.durationSeconds",
+            "displayName": "CreatedAt",
+            "rid": "ri.StreamSession.createdAt",
             "status": {
               "type": "active"
             },
@@ -1747,12 +2108,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "peakViewers": {
+          "isLive": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "PeakViewers",
-            "rid": "ri.StreamSession.peakViewers",
+            "displayName": "IsLive",
+            "rid": "ri.StreamSession.isLive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StreamSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StreamSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionToken": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionToken",
+            "rid": "ri.StreamSession.sessionToken",
             "status": {
               "type": "active"
             },
@@ -1794,6 +2191,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "viewerCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViewerCount",
+            "rid": "ri.StreamSession.viewerCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.StreamSession",
@@ -1805,7 +2214,7 @@
     "WorkerBundle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1814,10 +2223,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "routes",
+          "apiName": "servedRouteHandlers",
           "cardinality": "MANY",
-          "displayName": "routes",
-          "linkTypeRid": "ri.WorkerBundle.worker-bundle-contains-route.RouteHandler",
+          "displayName": "servedRouteHandlers",
+          "linkTypeRid": "ri.WorkerBundle.worker-bundle-serves-route-handler.RouteHandler",
           "objectTypeApiName": "RouteHandler",
           "status": "ACTIVE"
         }
@@ -1826,7 +2235,7 @@
         "aliases": [],
         "apiName": "WorkerBundle",
         "datasources": [],
-        "description": "The compiled ClojureScript worker bundle deployed to Cloudflare Workers.",
+        "description": "A deployed ClojureScript worker artifact serving the appview routes.",
         "displayName": "Worker Bundle",
         "icon": {
           "color": "#2D72D2",
@@ -1836,24 +2245,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildTimestamp": {
+          "buildVersion": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.WorkerBundle.buildTimestamp",
+            "displayName": "BuildVersion",
+            "rid": "ri.WorkerBundle.buildVersion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "bundlePath": {
+          "bundleHash": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BundlePath",
-            "rid": "ri.WorkerBundle.bundlePath",
+            "displayName": "BundleHash",
+            "rid": "ri.WorkerBundle.bundleHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bundleSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BundleSizeBytes",
+            "rid": "ri.WorkerBundle.bundleSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkerBundle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1866,6 +2299,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.WorkerBundle.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.WorkerBundle.deployedAt",
             "status": {
               "type": "active"
             },
@@ -1920,24 +2365,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployed": {
+          "isCurrent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDeployed",
-            "rid": "ri.WorkerBundle.isDeployed",
+            "displayName": "IsCurrent",
+            "rid": "ri.WorkerBundle.isCurrent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetFramework": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetFramework",
-            "rid": "ri.WorkerBundle.targetFramework",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkerBundle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkerBundle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiLiveGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appItonamiLiveGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-live-to-repository-anchor.Room",
+          "objectTypeApiName": "Room",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiLiveDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appItonamiLiveDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-live-to-canonical-parent.Room",
+          "objectTypeApiName": "Room",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLive",
-    "description": "Ontology for the live-streaming room catalog and broadcast schedule registry backed by AT Protocol PDS records.",
-    "displayName": "Live Room Registry",
+    "description": "Ontology for the live-streaming room catalog and broadcast scheduling layer backed by AT Protocol PDS records, covering rooms, schedules, stream sessions, worker bundles, route handlers, and PDS recor",
+    "displayName": "Itonami Live Room Catalog",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-live-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
