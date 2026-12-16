@@ -18,30 +18,34 @@ import type {
 
 export namespace RouteHandler {
   export type PropertyKeys =
-    | 'compiledAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handlerNs'
-    | 'isTested'
+    | 'handlerFn'
+    | 'httpMethod'
+    | 'isActive'
+    | 'lastInvokedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bundle: $SingleLinkAccessor<WorkerBundle>;
-    readonly servedRooms: Room.ObjectSet;
+    readonly parentRoom: $SingleLinkAccessor<Room>;
+    readonly servingBundle: $SingleLinkAccessor<WorkerBundle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +79,39 @@ export namespace RouteHandler {
     /**
      *   property status: active
      *
-     *   display name: 'HandlerNs'
+     *   display name: 'HandlerFn'
      */
-    readonly handlerNs: $PropType['string'] | undefined;
+    readonly handlerFn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsTested'
+     *   display name: 'HttpMethod'
      */
-    readonly isTested: $PropType['boolean'] | undefined;
+    readonly httpMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastInvokedAt'
+     */
+    readonly lastInvokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface RouteHandler extends $ObjectTypeDefinition {
     strictProps: RouteHandler.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RouteHandler';
-    description: 'A ClojureScript route handler that answers requests for the appview.';
+    description: 'A pure ClojureScript function that answers an HTTP request within the appview.';
     displayName: 'Route Handler';
     icon: {
       type: 'blueprint';
@@ -141,14 +169,14 @@ export interface RouteHandler extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bundle: $ObjectMetadata.Link<WorkerBundle, false>;
-      servedRooms: $ObjectMetadata.Link<Room, true>;
+      parentRoom: $ObjectMetadata.Link<Room, false>;
+      servingBundle: $ObjectMetadata.Link<WorkerBundle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +185,9 @@ export interface RouteHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'CanonicalTargetId'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +221,39 @@ export interface RouteHandler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandlerNs'
+       *   display name: 'HandlerFn'
        */
-      handlerNs: $PropertyDef<'string', 'nullable', 'single'>;
+      handlerFn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsTested'
+       *   display name: 'HttpMethod'
        */
-      isTested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      httpMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastInvokedAt'
+       */
+      lastInvokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

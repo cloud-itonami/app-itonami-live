@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/live-room-registry-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/app-itonami-live-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-live-v1';
 /**

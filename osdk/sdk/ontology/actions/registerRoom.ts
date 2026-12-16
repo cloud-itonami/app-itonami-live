@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerRoom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    displayName: {
+      displayName: 'DisplayName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,14 +59,20 @@ export namespace registerRoom {
       nullable: true;
       type: 'boolean';
     };
-    pdsRecordUri: {
-      displayName: 'PdsRecordUri';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    roomName: {
-      displayName: 'RoomName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roomUri: {
+      displayName: 'RoomUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +98,14 @@ export namespace registerRoom {
   };
 
   /**
-   * Register a new room in the catalog with its streamer DID and PDS record URI.
+   * Registers a new streamer room in the catalog, creating the room entity and linking it to its PDS record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,9 +117,11 @@ export namespace registerRoom {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pdsRecordUri: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roomName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roomUri: ActionParam.PrimitiveType<'string'>;
 
     readonly streamerDid: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace registerRoom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new room in the catalog with its streamer DID and PDS record URI.
+     * Registers a new streamer room in the catalog, creating the room entity and linking it to its PDS record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerRoom.Params,
@@ -124,20 +148,23 @@ export namespace registerRoom {
 }
 
 /**
- * Register a new room in the catalog with its streamer DID and PDS record URI.
+ * Registers a new streamer room in the catalog, creating the room entity and linking it to its PDS record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} pdsRecordUri
- * @param {ActionParam.PrimitiveType<"string">} roomName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roomUri
  * @param {ActionParam.PrimitiveType<"string">} streamerDid
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace registerRoom {
 export interface registerRoom extends ActionDefinition<registerRoom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerRoom';
-    description: 'Register a new room in the catalog with its streamer DID and PDS record URI.';
+    description: 'Registers a new streamer room in the catalog, creating the room entity and linking it to its PDS record.';
     displayName: 'Register Room';
     modifiedEntities: {
       Room: {

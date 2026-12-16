@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-live
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.appitonamilive.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-live")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 3084)
+    (:md/sha256 "863a2913acb42f8dfc0ca46f563dfc156d3673f44dec47982c29eee7b494e8df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 13157)
+    (:md/sha256 "3a9939e32ce5313ffdcf2e97d941287e3f3bf50cdc2e45fc5c83d96c11c647ea"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14295)
+    (:md/sha256 "ee0a092bc69168d9ae5c55c85a991db641c4739bf16a84f28503702ad03e62c6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "tauri/README.md")
+    (:md/role :readme)
+    (:md/bytes 1658)
+    (:md/sha256 "5fdabd31f36e96fa132042ec307fa2f27993c67f1b656a6644310207c667e46c"))
+
+)

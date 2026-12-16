@@ -17,41 +17,63 @@ import type {
 
 export namespace WorkerBundle {
   export type PropertyKeys =
-    | 'buildTimestamp'
-    | 'bundlePath'
+    | 'buildVersion'
+    | 'bundleHash'
+    | 'bundleSizeBytes'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'targetFramework'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly routes: RouteHandler.ObjectSet;
+    readonly servedRouteHandlers: RouteHandler.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'BuildVersion'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly buildVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BundlePath'
+     *   display name: 'BundleHash'
      */
-    readonly bundlePath: $PropType['string'] | undefined;
+    readonly bundleHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BundleSizeBytes'
+     */
+    readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +101,21 @@ export namespace WorkerBundle {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'IsCurrent'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetFramework'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetFramework: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface WorkerBundle extends $ObjectTypeDefinition {
     strictProps: WorkerBundle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkerBundle';
-    description: 'The compiled ClojureScript worker bundle deployed to Cloudflare Workers.';
+    description: 'A deployed ClojureScript worker artifact serving the appview routes.';
     displayName: 'Worker Bundle';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface WorkerBundle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routes: $ObjectMetadata.Link<RouteHandler, true>;
+      servedRouteHandlers: $ObjectMetadata.Link<RouteHandler, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +182,39 @@ export interface WorkerBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'BuildVersion'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BundlePath'
+       *   display name: 'BundleHash'
        */
-      bundlePath: $PropertyDef<'string', 'nullable', 'single'>;
+      bundleHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BundleSizeBytes'
+       */
+      bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +242,21 @@ export interface WorkerBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'IsCurrent'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetFramework'
+       *   display name: 'OntologyVerificationState'
        */
-      targetFramework: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
